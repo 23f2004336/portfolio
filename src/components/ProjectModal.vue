@@ -98,7 +98,7 @@ onBeforeUnmount(() => {
 
             <h3 class="block-title">Technologies</h3>
             <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">
-              <li v-for="t in project.tech" :key="t" class="chip mono">{{ t }}</li>
+              <li v-for="t in project.tech" :key="t" class="chip plain">{{ t }}</li>
             </ul>
           </div>
 
@@ -122,9 +122,9 @@ onBeforeUnmount(() => {
   position: fixed;
   inset: 0;
   z-index: 1100;
-  background: rgba(3, 6, 14, 0.72);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgba(59, 33, 64, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -132,15 +132,15 @@ onBeforeUnmount(() => {
 }
 .dialog {
   width: 100%;
-  max-width: 820px;
+  max-width: 840px;
   max-height: calc(100vh - 2.5rem);
   max-height: calc(100dvh - 2.5rem);
   display: flex;
   flex-direction: column;
-  background: #0b1222;
-  border: 1px solid var(--border-strong);
-  border-radius: 18px;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  box-shadow: 0 40px 80px -30px rgba(59, 33, 64, 0.5);
   overflow: hidden;
 }
 .dlg-head {
@@ -148,79 +148,74 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   align-items: flex-start;
   gap: 1rem;
-  padding: 1.5rem 1.75rem 1.25rem;
+  padding: 1.6rem 1.9rem 1.3rem;
   border-bottom: 1px solid var(--border);
 }
 .category {
-  font-family: var(--mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.95rem;
+  font-weight: 600;
   color: var(--accent);
 }
 .dlg-title {
-  font-size: 1.35rem;
-  font-weight: 650;
-  letter-spacing: -0.02em;
-  margin: 0.1rem 0 0;
-  color: #f4f7fc;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: 1.1;
+  margin: 0.15rem 0 0;
 }
 .close-btn {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  border-radius: 10px;
-  border: 1px solid var(--border);
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
   background: transparent;
-  color: var(--text-muted);
+  color: var(--ink);
 }
 .close-btn:hover {
-  color: var(--text);
-  border-color: var(--border-strong);
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
 }
 .dlg-body {
-  padding: 1.5rem 1.75rem;
+  padding: 1.6rem 1.9rem;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 .summary {
+  font-size: 1.08rem;
   color: var(--text);
-  font-size: 1.05rem;
 }
 .metrics {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  margin: 1.25rem 0 0.5rem;
+  gap: 0.6rem;
+  margin: 1.3rem 0 0.5rem;
 }
 .metric {
   background: var(--bg);
+  border-radius: var(--radius-sm);
   padding: 0.9rem 1rem;
 }
 .metric dt {
-  font-family: var(--mono);
-  font-size: 1.15rem;
-  font-weight: 500;
-  color: #f1f5f9;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.7rem;
+  line-height: 1.1;
+  color: var(--ink);
 }
 .metric dd {
-  margin: 0.15rem 0 0;
-  font-size: 0.78rem;
+  margin: 0.2rem 0 0;
+  font-size: 0.8rem;
   color: var(--text-dim);
 }
 .block-title {
-  font-size: 0.78rem;
-  font-family: var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--text-dim);
-  margin: 1.75rem 0 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 1.9rem 0 0.8rem;
 }
 .text {
   color: var(--text-muted);
@@ -234,39 +229,45 @@ onBeforeUnmount(() => {
 .steps li {
   counter-increment: step;
   position: relative;
-  padding: 0 0 0.85rem 2.4rem;
+  padding: 0 0 0.9rem 2.6rem;
   color: var(--text-muted);
 }
 .steps li::before {
-  content: counter(step, decimal-leading-zero);
+  content: counter(step);
   position: absolute;
   left: 0;
-  top: 0.1rem;
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  color: var(--accent);
+  top: 0.05rem;
+  width: 1.7rem;
+  height: 1.7rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-size: 0.8rem;
+  font-weight: 700;
 }
 .note {
   display: flex;
   gap: 0.75rem;
   margin-top: 0.75rem;
-  padding: 0.9rem 1rem;
+  padding: 1rem 1.1rem;
   border-radius: var(--radius-sm);
-  background: rgba(129, 140, 248, 0.07);
-  border: 1px solid rgba(129, 140, 248, 0.22);
-  color: #c7cdf5;
-  font-size: 0.93rem;
+  background: #f6eef9;
+  border: 1px solid #dfd0ea;
+  color: #54386b;
+  font-size: 0.94rem;
 }
 .dlg-foot {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
-  padding: 1rem 1.75rem;
+  padding: 1.1rem 1.9rem;
   border-top: 1px solid var(--border);
 }
 .no-demo {
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   color: var(--text-dim);
 }
 .modal-enter-active,
@@ -283,7 +284,7 @@ onBeforeUnmount(() => {
 }
 .modal-enter-from .dialog,
 .modal-leave-to .dialog {
-  transform: translateY(12px) scale(0.985);
+  transform: translateY(14px) scale(0.985);
 }
 @media (max-width: 575.98px) {
   .backdrop {
@@ -292,7 +293,10 @@ onBeforeUnmount(() => {
   }
   .dialog {
     max-height: 92dvh;
-    border-radius: 18px 18px 0 0;
+    border-radius: 24px 24px 0 0;
+  }
+  .dlg-title {
+    font-size: 1.65rem;
   }
   .dlg-head,
   .dlg-body,

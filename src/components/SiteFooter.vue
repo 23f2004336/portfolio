@@ -19,9 +19,8 @@ const year = new Date().getFullYear()
 
 <style scoped>
 .site-footer {
-  padding: 2rem 0;
-  border-top: 1px solid var(--border);
-  font-size: 0.88rem;
+  padding: 2rem 0 2.5rem;
+  font-size: 0.9rem;
   color: var(--text-dim);
 }
 .site-footer a {

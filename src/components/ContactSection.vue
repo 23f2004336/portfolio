@@ -27,7 +27,7 @@ const channels = [
           <div class="col-lg-6">
             <p class="eyebrow">Contact</p>
             <h2 id="contact-title" class="section-title">
-              Interested in collaborating or discussing AI/ML opportunities? Let's connect.
+              Let's build something together.
             </h2>
             <p class="lead-text">
               I am looking for internships in machine learning, data science and applied AI. The fastest way to reach me is email.
@@ -70,59 +70,92 @@ const channels = [
 
 <style scoped>
 .contact {
-  padding: 3rem;
+  padding: 3.4rem;
   background:
-    radial-gradient(600px 300px at 0% 0%, rgba(94, 234, 212, 0.07), transparent 70%),
-    radial-gradient(500px 300px at 100% 100%, rgba(129, 140, 248, 0.08), transparent 70%),
-    var(--surface);
+    radial-gradient(circle at 88% 8%, #a8577f 0, transparent 46%),
+    radial-gradient(circle at 10% 110%, #6a4a86 0, transparent 50%),
+    var(--ink);
+  border-color: var(--ink);
+  border-radius: 48px;
+  color: #f3dfea;
+}
+.contact .eyebrow {
+  color: #f3b9c9;
+}
+.contact .section-title {
+  color: #fff4f3;
+}
+.contact .section-title em {
+  color: #f3b9c9;
 }
 .lead-text {
-  color: var(--text-muted);
-  font-size: 1.05rem;
+  color: #e0cbe0;
+  font-size: 1.07rem;
+}
+.contact .btn-accent {
+  background: #fff4f3;
+  color: var(--ink);
+  border-color: #fff4f3;
+}
+.contact .btn-accent:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-soft);
+}
+.contact .btn-ghost {
+  color: #fff4f3;
+  border-color: rgba(255, 244, 243, 0.5);
+}
+.contact .btn-ghost:hover {
+  background: #fff4f3;
+  color: var(--ink);
 }
 .channel {
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding: 1rem 1.1rem;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: rgba(7, 11, 22, 0.5);
+  padding: 1rem 1.15rem;
+  border: 1px solid rgba(255, 244, 243, 0.15);
+  border-radius: 18px;
+  background: rgba(255, 244, 243, 0.05);
+}
+.channel .icon-badge {
+  background: rgba(255, 244, 243, 0.1);
+  color: var(--accent-soft);
 }
 .min-w-0 {
   min-width: 0;
 }
 .ch-label {
   font-size: 0.78rem;
-  color: var(--text-dim);
+  color: #cbb0cb;
   margin: 0;
 }
 .ch-value {
-  color: var(--text);
-  font-weight: 500;
-  word-break: break-all;
+  color: #fff4f3;
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
 .ch-value:hover {
-  color: var(--accent);
+  color: #f3b9c9;
 }
 .copy-btn {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  border-radius: 9px;
-  border: 1px solid var(--border);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 244, 243, 0.25);
   background: transparent;
-  color: var(--text-muted);
+  color: #f3dfea;
 }
 .copy-btn:hover {
-  color: var(--accent);
-  border-color: rgba(94, 234, 212, 0.4);
+  background: #fff4f3;
+  color: var(--ink);
 }
 @media (max-width: 575.98px) {
   .contact {
-    padding: 1.6rem;
+    padding: 1.7rem;
   }
 }
 </style>

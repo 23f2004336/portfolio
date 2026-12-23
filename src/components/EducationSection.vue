@@ -8,7 +8,7 @@ import { education } from '../data/profile.js'
     <div class="container">
       <div v-reveal>
         <p class="eyebrow">Education</p>
-        <h2 id="edu-title" class="section-title">Where I am studying.</h2>
+        <h2 id="edu-title" class="section-title">Where I am <em>studying.</em></h2>
       </div>
       <div class="edu card-surface mt-4" v-reveal="60">
         <div class="row g-4 align-items-start">
@@ -32,7 +32,7 @@ import { education } from '../data/profile.js'
         <div class="course-wrap">
           <p class="course-label">Relevant coursework</p>
           <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">
-            <li v-for="c in education.coursework" :key="c" class="chip">{{ c }}</li>
+            <li v-for="c in education.coursework" :key="c" class="chip plain">{{ c }}</li>
           </ul>
         </div>
       </div>
@@ -42,45 +42,53 @@ import { education } from '../data/profile.js'
 
 <style scoped>
 .edu {
-  padding: 2rem;
+  padding: 2.2rem;
 }
 .school {
-  font-size: 1.25rem;
-  font-weight: 650;
-  margin-bottom: 0.3rem;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: 1.1;
+  margin-bottom: 0.4rem;
 }
 .degree {
-  color: var(--text);
+  color: var(--ink);
+  font-weight: 600;
 }
 .track {
   color: var(--text-muted);
-  font-size: 0.92rem;
+  font-size: 0.93rem;
 }
 .edu-meta {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1rem;
+  gap: 0.75rem;
+}
+.edu-meta > div {
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1rem;
 }
 .edu-meta dt {
-  font-family: var(--mono);
-  font-size: 0.74rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--text-dim);
-  font-weight: 400;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--accent);
 }
 .edu-meta dd {
   margin: 0.2rem 0 0;
-  font-family: var(--mono);
-  color: #f1f5f9;
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  color: var(--ink);
+  line-height: 1.2;
 }
 .course-wrap {
-  margin-top: 1.75rem;
+  margin-top: 1.8rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--border);
 }
 .course-label {
-  font-size: 0.85rem;
+  font-size: 0.88rem;
+  font-weight: 600;
   color: var(--text-dim);
   margin-bottom: 0.75rem;
 }

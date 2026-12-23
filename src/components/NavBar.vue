@@ -49,8 +49,7 @@ function close() {
   <header class="site-nav" :class="{ scrolled: scrolled || open }">
     <nav class="container d-flex align-items-center justify-content-between" aria-label="Main">
       <a href="#top" class="brand" @click="close" aria-label="Shrishti Gupta, back to top">
-        <span class="brand-mark">SG</span>
-        <span class="brand-name d-none d-sm-inline">{{ profile.name }}</span>
+        {{ profile.name }}
       </a>
 
       <ul class="nav-links d-none d-lg-flex">
@@ -60,8 +59,8 @@ function close() {
       </ul>
 
       <div class="d-flex align-items-center gap-2">
-        <a :href="profile.resume" :download="profile.resumeFileName" class="btn-ghost btn-sm-pad d-none d-md-inline-flex">
-          <Download :size="16" aria-hidden="true" /> Resume
+        <a :href="profile.resume" :download="profile.resumeFileName" class="resume-link d-none d-md-inline-flex">
+          Resume <Download :size="16" aria-hidden="true" />
         </a>
         <button
           class="menu-btn d-lg-none"
@@ -105,74 +104,68 @@ function close() {
   border-bottom: 1px solid transparent;
 }
 .site-nav.scrolled {
-  background: rgba(7, 11, 22, 0.8);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(251, 240, 241, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom-color: var(--border);
 }
 .site-nav > nav {
   height: var(--nav-h);
 }
 .brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
-  color: var(--text);
+  font-family: var(--serif);
   font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: 1.8rem;
+  color: var(--ink);
+  line-height: 1;
 }
 .brand:hover {
-  color: #fff;
-}
-.brand-mark {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  display: grid;
-  place-items: center;
-  font-family: var(--mono);
-  font-size: 0.8rem;
   color: var(--accent);
-  border: 1px solid rgba(94, 234, 212, 0.35);
-  background: var(--accent-soft);
 }
 .nav-links {
   list-style: none;
   margin: 0;
   padding: 0;
-  gap: 0.25rem;
+  gap: 0.2rem;
 }
 .nav-links a {
   color: var(--text-muted);
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   font-weight: 500;
-  padding: 0.45rem 0.8rem;
-  border-radius: 8px;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
 }
 .nav-links a:hover,
 .nav-links a.active {
-  color: var(--text);
-  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink);
+  background: var(--accent-soft);
+}
+.resume-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--accent);
 }
 .menu-btn {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
-  border-radius: 10px;
-  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
   background: transparent;
-  color: var(--text);
+  color: var(--ink);
 }
 .mobile-menu {
   position: absolute;
   top: var(--nav-h);
   left: 0;
   right: 0;
-  background: rgba(7, 11, 22, 0.97);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(251, 240, 241, 0.98);
   border-bottom: 1px solid var(--border);
+  box-shadow: 0 20px 30px -20px rgba(59, 33, 64, 0.25);
 }
 .mobile-menu ul {
   list-style: none;
@@ -182,13 +175,14 @@ function close() {
 }
 .mobile-menu a {
   display: block;
-  padding: 0.8rem 0.25rem;
-  color: var(--text);
-  font-weight: 500;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+  padding: 0.85rem 0.25rem;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  border-bottom: 1px solid var(--border);
 }
-.text-accent {
-  color: var(--accent) !important;
+.mobile-menu a.text-accent {
+  color: var(--accent);
 }
 .drop-enter-active,
 .drop-leave-active {

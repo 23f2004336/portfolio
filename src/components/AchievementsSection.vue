@@ -8,7 +8,7 @@ import AppIcon from './AppIcon.vue'
     <div class="container">
       <div v-reveal>
         <p class="eyebrow">Achievements</p>
-        <h2 id="ach-title" class="section-title">Results I can point to.</h2>
+        <h2 id="ach-title" class="section-title">Results I can <em>point to.</em></h2>
       </div>
       <div class="row g-4 mt-1">
         <div v-for="(a, i) in achievements" :key="a.title" class="col-md-6" v-reveal="(i % 2) * 60">
@@ -30,25 +30,38 @@ import AppIcon from './AppIcon.vue'
 .ach {
   display: flex;
   gap: 1.1rem;
-  padding: 1.6rem;
+  padding: 1.7rem;
 }
 .ach.primary {
-  border-color: rgba(94, 234, 212, 0.28);
-  background: linear-gradient(135deg, rgba(94, 234, 212, 0.06), rgba(129, 140, 248, 0.04));
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.ach.primary .ach-value,
+.ach.primary .ach-title {
+  color: #fff4f3;
+}
+.ach.primary .ach-detail {
+  color: #dcc5dc;
+}
+.ach.primary .icon-badge {
+  background: rgba(255, 244, 243, 0.14);
+  color: var(--accent-soft);
 }
 .ach-value {
-  font-family: var(--mono);
-  font-size: 1.2rem;
-  color: #f1f5f9;
-  margin-bottom: 0.2rem;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
 }
 .ach-title {
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 700;
   margin-bottom: 0.4rem;
 }
 .ach-detail {
   color: var(--text-muted);
-  font-size: 0.93rem;
+  font-size: 0.94rem;
 }
 </style>

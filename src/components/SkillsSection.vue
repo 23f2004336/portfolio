@@ -1,59 +1,93 @@
 <script setup>
 import { skillGroups } from '../data/profile.js'
-import AppIcon from './AppIcon.vue'
 </script>
 
 <template>
-  <section id="skills" class="section" aria-labelledby="skills-title">
+  <section id="skills" class="section skills" aria-labelledby="skills-title">
     <div class="container">
-      <div v-reveal>
-        <p class="eyebrow">Technical skills</p>
-        <h2 id="skills-title" class="section-title">What I use, and what I am learning.</h2>
-        <p class="section-lead">
-          Solid tags are tools I have used in a project you can read on GitHub. Dashed tags are areas I am still learning.
-        </p>
-        <div class="legend d-flex flex-wrap gap-3 mb-4" aria-hidden="true">
-          <span class="chip"><span class="dot"></span>Used in projects</span>
-          <span class="chip exploring"><span class="dot hollow"></span>Currently learning</span>
-        </div>
+      <div class="head" v-reveal>
+        <h2 id="skills-title" class="section-title">What I use, and what I am learning</h2>
+        <p class="section-lead mb-0">Filled tags are tools from projects you can read on GitHub. Dashed tags are still in progress.</p>
       </div>
-
-      <div class="row g-4">
-        <div v-for="(g, i) in skillGroups" :key="g.title" class="col-md-6 col-xl-4" v-reveal="(i % 3) * 60">
-          <div class="skill-card card-surface interactive h-100">
-            <div class="d-flex align-items-center gap-3 mb-3">
-              <span class="icon-badge"><AppIcon :name="g.icon" /></span>
-              <h3 class="skill-title">{{ g.title }}</h3>
-            </div>
-            <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">
-              <li
-                v-for="s in g.items"
-                :key="s.name"
-                class="chip"
-                :class="{ exploring: s.level === 'exploring' }"
-              >
-                <span class="dot" :class="{ hollow: s.level === 'exploring' }" aria-hidden="true"></span>
-                {{ s.name }}
-                <span v-if="s.level === 'exploring'" class="visually-hidden">(currently learning)</span>
-              </li>
-            </ul>
-          </div>
+      <dl class="groups">
+        <div v-for="g in skillGroups" :key="g.title" class="group" v-reveal>
+          <dt>{{ g.title }}</dt>
+          <dd>
+            <span v-for="s in g.items" :key="s.name" class="tag" :class="{ learning: s.level === 'exploring' }">
+              {{ s.name }}<span v-if="s.level === 'exploring'" class="visually-hidden"> (learning)</span>
+            </span>
+          </dd>
         </div>
-      </div>
+      </dl>
     </div>
   </section>
 </template>
 
 <style scoped>
-.skill-card {
-  padding: 1.5rem;
+.skills {
+  background: linear-gradient(#eae0f6, #f6dfe8);
+  border-radius: 72px;
 }
-.skill-title {
-  font-size: 1.05rem;
-  font-weight: 600;
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1rem 4rem;
+  align-items: end;
+}
+.head .section-title {
   margin: 0;
 }
-.chip {
-  white-space: normal;
+.groups {
+  margin: 3.2rem 0 0;
+}
+.group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  gap: 0.8rem 2rem;
+  align-items: center;
+  padding: 1.35rem 0;
+  border-top: 1px solid rgba(59, 33, 64, 0.16);
+}
+dt {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  color: var(--ink);
+}
+dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0;
+}
+.tag {
+  padding: 0.5rem 1.1rem;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  background: #fffaf9;
+  color: var(--ink);
+  font-weight: 500;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease);
+}
+.tag:hover {
+  background: var(--accent);
+  color: #fff;
+}
+.tag.learning {
+  border: 1.5px dashed #a583a8;
+  background: none;
+}
+.tag.learning:hover {
+  color: var(--ink);
+}
+@media (max-width: 767.98px) {
+  .skills {
+    border-radius: 44px;
+  }
+  .head,
+  .group {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 </style>

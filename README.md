@@ -30,7 +30,7 @@ index.html                 SEO meta tags, fonts
 public/                    favicon, resume PDF
 src/main.js                app entry, Bootstrap CSS, v-reveal directive
 src/App.vue                page layout and section order
-src/components/            one component per section, plus ProjectCard, ProjectModal, AppIcon
+src/components/            one component per section, plus ProjectModal, AppIcon and the project pictures in art/
 src/data/profile.js        all content
 src/styles/main.css        design tokens and shared styles
 ```

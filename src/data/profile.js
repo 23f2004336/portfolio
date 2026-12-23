@@ -8,6 +8,8 @@ export const profile = {
   tags: ['Data Science', 'Deep Learning', 'Generative AI'],
   headline:
     'Aspiring AI/ML Engineer building intelligent solutions through Machine Learning, Deep Learning and Generative AI.',
+  heroIntro:
+    "Data Science undergraduate at IIT Madras building deep learning and NLP systems, and the error analysis that tells me where they break.",
   intro:
     'I am a Data Science undergraduate at IIT Madras, passionate about building intelligent systems and solving real-world problems using Machine Learning and Artificial Intelligence.',
   email: 'guptashubhi006@gmail.com',
@@ -20,15 +22,8 @@ export const profile = {
   resumeFileName: 'Shrishti_Gupta_Resume.pdf',
 }
 
-// Small, factual proof points shown under the hero. No counters, no made-up numbers.
-export const heroFacts = [
-  { value: '0.920', label: 'Macro F1, top score of 1,389 participants' },
-  { value: '86M', label: 'parameter transformer fine-tuned in PyTorch' },
-  { value: '2', label: 'models live on Hugging Face Spaces' },
-]
-
 export const about = [
-  'I am a final-year B.S. Data Science and Applications student at IIT Madras, on the Deep Learning and Generative AI track, graduating in 2027.',
+  'I am a student in the B.S. Data Science and Applications programme at IIT Madras, currently at the BSc level, on the Deep Learning and Generative AI track, graduating in 2027.',
   'Most of what I know I have learned by building. I have fine-tuned transformer models for audio and code-mixed text, built a regression pipeline with heavy feature engineering, and shipped two models as live demos on Hugging Face Spaces.',
   'What I enjoy most is the step after the first model works: finding out where it fails. On my Hinglish sentiment project the overall score looked fine, but the Hinglish slice told a different story, so I dug into the confusion matrix and the labels themselves.',
   'Right now I am moving from classical ML and fine-tuning towards LLM applications: retrieval-augmented generation, evaluation, and agentic workflows.',
@@ -172,19 +167,18 @@ export const projects = [
     title: 'E-Commerce Purchase Value Prediction',
     subtitle: 'Feature engineering and model comparison',
     summary:
-      'A regression pipeline on 116,000+ user sessions with 52 engineered features, comparing 8 models and tuning XGBoost with Optuna to an R² of 0.8523.',
+      'A regression pipeline that predicts how much a shopping session will spend, built on 116,000 sessions and comparing 8 models.',
     problem:
       'Predict how much a user session will spend from behavioural session data, where raw features are skewed and high-cardinality.',
     approach: [
-      'Engineered 52 features: interaction terms, log transforms for skewed variables and frequency encoding for high-cardinality categories.',
-      'Compared 8 regression models under the same validation setup.',
-      'Tuned XGBoost with Bayesian optimisation (Optuna, 100 trials).',
+      'Engineered interaction, ratio and log features for skewed variables, and encoded high-cardinality categories.',
+      'Compared 8 models under the same validation setup, from gradient boosting to voting and stacking ensembles.',
+      'Selected features with XGBoost, then tuned it with random search and Optuna (50 trials).',
     ],
     metrics: [
-      { value: '0.8523', label: 'R² (best model, XGBoost)' },
-      { value: '116K+', label: 'user sessions' },
-      { value: '52', label: 'engineered features' },
+      { value: '116K', label: 'shopping sessions' },
       { value: '8', label: 'models compared' },
+      { value: '50', label: 'Optuna trials' },
     ],
     notes: null,
     tech: ['Python', 'Pandas', 'Scikit-learn', 'XGBoost', 'LightGBM', 'Optuna'],
@@ -226,7 +220,7 @@ export const achievements = [
     icon: 'Trophy',
     value: 'Top of 1,389',
     title: 'Top score, Messy Mashup competition',
-    detail: 'Macro F1 of 0.920 on the test leaderboard, across 11,146 submissions in the IIT Madras Deep Learning and Generative AI course competition.',
+    detail: 'Macro F1 of 0.920 on the test leaderboard, across 11,146 submissions, in an IIT Madras deep learning course competition hosted on Kaggle.',
   },
   {
     icon: 'GraduationCap',
@@ -270,3 +264,10 @@ export const exploring = [
   { title: 'Agentic AI', detail: 'Tool use and multi-step workflows, and how to keep them reliable.' },
   { title: 'AI Engineering', detail: 'Serving models behind APIs, containers and monitoring in production.' },
 ]
+
+// Scores behind the Hinglish project's chart (from the repo README results table).
+export const sliceScores = {
+  all: { label: 'All text', rows: '8,538 test rows', scores: [0.817, 0.847, 0.847] },
+  hinglish: { label: 'Hinglish only', rows: '485 test rows', scores: [0.518, 0.63, 0.624] },
+  models: ['TF-IDF', 'mBERT', 'MuRIL'],
+}

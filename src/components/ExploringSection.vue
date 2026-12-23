@@ -9,7 +9,7 @@ import { exploring } from '../data/profile.js'
       <div class="row g-4 g-lg-5">
         <div class="col-lg-4" v-reveal>
           <p class="eyebrow">Currently exploring</p>
-          <h2 id="exp-title" class="section-title">What I am learning next.</h2>
+          <h2 id="exp-title" class="section-title">What I am learning <em>next.</em></h2>
           <p class="exp-lead">
             These are areas I am studying now, not completed work. My next project is a retrieval-augmented
             generation app with an evaluation set.
@@ -24,7 +24,6 @@ import { exploring } from '../data/profile.js'
                   <h3 class="exp-title">{{ e.title }}</h3>
                 </div>
                 <p class="exp-detail mb-0">{{ e.detail }}</p>
-                <span class="tag">In progress</span>
               </div>
             </li>
           </ul>
@@ -39,32 +38,21 @@ import { exploring } from '../data/profile.js'
   color: var(--text-muted);
 }
 .exp {
-  padding: 1.35rem;
+  padding: 1.4rem;
   border-style: dashed;
-  position: relative;
+  border-color: var(--border-strong);
+  background: transparent;
 }
 .exp-icon {
-  color: var(--accent-2);
+  color: var(--note);
 }
 .exp-title {
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 1.02rem;
+  font-weight: 700;
   margin: 0;
 }
 .exp-detail {
   color: var(--text-muted);
-  font-size: 0.92rem;
-  margin-bottom: 0.9rem !important;
-}
-.tag {
-  display: inline-block;
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--accent-2);
-  border: 1px solid rgba(129, 140, 248, 0.3);
-  border-radius: 999px;
-  padding: 0.15rem 0.55rem;
+  font-size: 0.93rem;
 }
 </style>
